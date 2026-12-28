@@ -47,6 +47,18 @@
         <source file="sb_glyphs-OFL.txt">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3871ec99fa01ff369e2d9385c5ee733370310608/reascripts/sb_glyphs-OFL.txt</source>
         <source file="sb_look.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3871ec99fa01ff369e2d9385c5ee733370310608/reascripts/sb_look.lua</source>
       </version>
+      <version name="1.4" author="kallums" time="2026-12-28T16:34:52Z">
+        <changelog><![CDATA[Twenty-one themes to choose from: ten new, and the earlier ones further apart, each with its own colour of button. Every word still reads clearly in all of them.]]></changelog>
+        <source main="main" file="Starting Blocks Notation.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/Starting%20Blocks%20Notation.lua</source>
+        <source file="sb_engine.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_engine.lua</source>
+        <source file="sb_midi.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_midi.lua</source>
+        <source file="sb_place.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_place.lua</source>
+        <source file="sb_notate.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_notate.lua</source>
+        <source file="sb_draw.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_draw.lua</source>
+        <source file="sb_glyphs.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_glyphs.lua</source>
+        <source file="sb_glyphs-OFL.txt">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_glyphs-OFL.txt</source>
+        <source file="sb_look.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_look.lua</source>
+      </version>
       <metadata>
         <description><![CDATA[{\pard Starting Blocks Notation\par
 Starting Blocks read as notation: the smallest useful pieces of music, picked by key, scale and scale degree, read on a staff, then dropped into a REAPER project as MIDI.\par
