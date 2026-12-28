@@ -15,7 +15,7 @@
  *                 Needs ReaImGui, from the ReaTeam Extensions repository.
  * Author:         Kallum Shah
  * Links:          https://github.com/KallumS/Starting-Blocks-Notation
- * Version:        1.4
+ * Version:        1.5
  * Provides:
  *   sb_engine.lua
  *   sb_midi.lua
