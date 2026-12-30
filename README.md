@@ -32,6 +32,7 @@ you read a block, not what you get.
 | `reascripts/sb_glyphs.lua` | The music symbols - Bravura's, built in, so there is no font to install. |
 | `reascripts/sb_glyphs-OFL.txt` | Bravura's licence, which travels with them. |
 | `reascripts/sb_midi.lua` | Writing a block out as a standard MIDI file. |
+| `reascripts/sb_look.lua` | The themes, and the fades on the buttons. |
 | `reascripts/sb_place.lua` | Everything that touches REAPER: inserting, exporting, auditioning. |
 | `docs/BLOCKS.md` | Every block it can make. Generated from the engine. |
 
@@ -41,6 +42,13 @@ unchanged, so the apps agree on what a scale is and on what to call its notes.
 F# major spells its seventh E#, here as there - and now you can see it do so.
 
 ## Installing
+
+**With ReaPack** (easiest, and it keeps it up to date): Extensions ->
+ReaPack -> Import repositories, paste
+`https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/main/index.xml`,
+then Browse packages, find Starting Blocks Notation and Install. You still need ReaImGui (step 1 below).
+
+**By hand:**
 
 It installs beside the original rather than over it: different file names, and
 its own saved settings. Having both is fine.
@@ -55,10 +63,10 @@ If you have no ReaPack, get it from [reapack.com](https://reapack.com), put the
 file it gives you in `UserPlugins` inside the resource path below, restart, and
 then do the above.
 
-**2. Put all eight files in one folder under Scripts.**
+**2. Put all nine files in one folder under Scripts.**
 
 Options -> Show REAPER resource path in explorer/finder, then into `Scripts/`.
-Make a folder and put these eight in it together:
+Make a folder and put these nine in it together:
 
 ```
 Scripts/Starting Blocks Notation/
@@ -70,6 +78,7 @@ Scripts/Starting Blocks Notation/
   sb_glyphs-OFL.txt
   sb_midi.lua
   sb_place.lua
+  sb_look.lua
 ```
 
 They have to be in the same folder. `Starting Blocks Notation.lua` loads the
@@ -97,7 +106,7 @@ version the script asks for. Update it through ReaPack. (Asking for an older
 version instead no longer works: the page is filled with a call that arrived
 in ReaImGui 0.9.)
 
-**It cannot find `sb_engine.lua` (or `sb_glyphs.lua`).** The eight files are not in the same folder.
+**It cannot find `sb_engine.lua` (or `sb_glyphs.lua`).** The nine files are not in the same folder.
 
 **Audition makes no sound.** It plays through REAPER's virtual MIDI keyboard,
 so it needs a track that is record-armed with input monitoring on, holding an
@@ -137,6 +146,17 @@ Every block can be **straight, triplet or dotted**, and starts straight. It is
 one setting shown on every panel, and it applies to whatever that panel reads
 as a rate: the chord's chop, the step an arpeggio walks in. A block that is not
 straight says so in its name.
+
+**Random** deals the notes of an arpeggio or a run in an order of its own. The
+order stays as it is while you change anything else, and when you open the
+window again; **Shuffle**, beside it, deals another.
+
+MIDI has 128 pitches, 0 to 127. A block that climbs past the top, such as four
+octaves with Octave at +3, keeps the notes that fit, and the line under the
+preview says how many are left out.
+
+A bar is as long as the project's time signature says at the edit cursor. When
+that changes, the block on screen changes with it.
 
 Everything leaves at velocity 100. Shaping a block's dynamics is a job for the
 MIDI editor once it is in the project, not for a slider on every panel here.
@@ -265,6 +285,7 @@ tools/test.sh
 | `tests/test_midi.lua` | The MIDI writer, read back by a parser that is not itself. |
 | `tests/test_place.lua` | Inserting, exporting and auditioning, against a mocked REAPER. |
 | `tests/test_ui.lua` | Runs the real script headlessly against a mocked ReaImGui, clicking every control in every panel. |
+| `tests/test_look.lua` | The themes and the fades: every theme's colours, and how far they are apart. |
 
 The engraver is pure and so is the drawing - `sb_draw.lua` draws through a pen
 of four calls rather than through ImGui - so almost every question about the

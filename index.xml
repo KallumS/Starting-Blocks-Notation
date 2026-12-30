@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ReaPack index for Starting Blocks Notation.
+
+  Add this repository in REAPER with Extensions > ReaPack > Import repositories,
+  pasting the raw URL of this file on the default branch:
+
+    https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/main/index.xml
+
+  That URL only resolves once this file is on the default branch.
+
+  Each <source> is pinned to a commit rather than a branch, so an installed
+  version is the exact set of files that was tested and cannot change
+  underneath anyone. Publishing a new version means adding a <version> block
+  with a fresh commit hash - never editing an existing one.
+
+  One package: the files install into one folder, because the main script
+  loads the others from beside itself. Needs ReaImGui (also from ReaPack).
+
+  ReaPack keys an installed package by its NAME, so renaming a file is not an
+  upgrade. Rename sparingly.
+-->
+<index version="1" name="Starting Blocks Notation">
+  <category name="MIDI">
+
+    <reapack name="Starting Blocks Notation.lua" type="script" desc="Starting Blocks Notation">
+      <version name="1.2" author="kallums" time="2026-11-01T14:45:58Z">
+        <changelog><![CDATA[First release through ReaPack. Starting Blocks read as notation: the same catalogue of chords, arpeggios, runs and steps, picked by key, scale and degree, shown on a staff and dropped into the project as MIDI. Needs ReaImGui.]]></changelog>
+        <source main="main" file="Starting Blocks Notation.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/904a9d3989186019c2317c9b962b7e58f26f7ddc/reascripts/Starting%20Blocks%20Notation.lua</source>
+        <source file="sb_engine.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/904a9d3989186019c2317c9b962b7e58f26f7ddc/reascripts/sb_engine.lua</source>
+        <source file="sb_midi.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/904a9d3989186019c2317c9b962b7e58f26f7ddc/reascripts/sb_midi.lua</source>
+        <source file="sb_place.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/904a9d3989186019c2317c9b962b7e58f26f7ddc/reascripts/sb_place.lua</source>
+        <source file="sb_notate.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/904a9d3989186019c2317c9b962b7e58f26f7ddc/reascripts/sb_notate.lua</source>
+        <source file="sb_draw.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/904a9d3989186019c2317c9b962b7e58f26f7ddc/reascripts/sb_draw.lua</source>
+        <source file="sb_glyphs.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/904a9d3989186019c2317c9b962b7e58f26f7ddc/reascripts/sb_glyphs.lua</source>
+        <source file="sb_glyphs-OFL.txt">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/904a9d3989186019c2317c9b962b7e58f26f7ddc/reascripts/sb_glyphs-OFL.txt</source>
+      </version>
+      <version name="1.3" author="kallums" time="2026-12-22T19:47:50Z">
+        <changelog><![CDATA[Themes: View → Theme shows the window in any of Kalibre's eleven colour themes. A button's colours now ease (Fades in the same menu turns them off). No line under a chosen button: its colour says it's chosen.]]></changelog>
+        <source main="main" file="Starting Blocks Notation.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3871ec99fa01ff369e2d9385c5ee733370310608/reascripts/Starting%20Blocks%20Notation.lua</source>
+        <source file="sb_engine.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3871ec99fa01ff369e2d9385c5ee733370310608/reascripts/sb_engine.lua</source>
+        <source file="sb_midi.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3871ec99fa01ff369e2d9385c5ee733370310608/reascripts/sb_midi.lua</source>
+        <source file="sb_place.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3871ec99fa01ff369e2d9385c5ee733370310608/reascripts/sb_place.lua</source>
+        <source file="sb_notate.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3871ec99fa01ff369e2d9385c5ee733370310608/reascripts/sb_notate.lua</source>
+        <source file="sb_draw.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3871ec99fa01ff369e2d9385c5ee733370310608/reascripts/sb_draw.lua</source>
+        <source file="sb_glyphs.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3871ec99fa01ff369e2d9385c5ee733370310608/reascripts/sb_glyphs.lua</source>
+        <source file="sb_glyphs-OFL.txt">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3871ec99fa01ff369e2d9385c5ee733370310608/reascripts/sb_glyphs-OFL.txt</source>
+        <source file="sb_look.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3871ec99fa01ff369e2d9385c5ee733370310608/reascripts/sb_look.lua</source>
+      </version>
+      <version name="1.4" author="kallums" time="2026-12-28T16:34:52Z">
+        <changelog><![CDATA[Twenty-one themes to choose from: ten new, and the earlier ones further apart, each with its own colour of button. Every word still reads clearly in all of them.]]></changelog>
+        <source main="main" file="Starting Blocks Notation.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/Starting%20Blocks%20Notation.lua</source>
+        <source file="sb_engine.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_engine.lua</source>
+        <source file="sb_midi.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_midi.lua</source>
+        <source file="sb_place.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_place.lua</source>
+        <source file="sb_notate.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_notate.lua</source>
+        <source file="sb_draw.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_draw.lua</source>
+        <source file="sb_glyphs.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_glyphs.lua</source>
+        <source file="sb_glyphs-OFL.txt">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_glyphs-OFL.txt</source>
+        <source file="sb_look.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/e36f0f7ee83f93bb27b403499fad4b7beea62241/reascripts/sb_look.lua</source>
+      </version>
+      <version name="1.5" author="kallums" time="2026-12-28T21:23:54Z">
+        <changelog><![CDATA[Twenty themes to choose from now: Porcelain is gone. Whichever other theme you use stays as it is.]]></changelog>
+        <source main="main" file="Starting Blocks Notation.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/bfd152ad1354b4895e5b97bc285afe5f06ca8a52/reascripts/Starting%20Blocks%20Notation.lua</source>
+        <source file="sb_engine.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/bfd152ad1354b4895e5b97bc285afe5f06ca8a52/reascripts/sb_engine.lua</source>
+        <source file="sb_midi.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/bfd152ad1354b4895e5b97bc285afe5f06ca8a52/reascripts/sb_midi.lua</source>
+        <source file="sb_place.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/bfd152ad1354b4895e5b97bc285afe5f06ca8a52/reascripts/sb_place.lua</source>
+        <source file="sb_notate.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/bfd152ad1354b4895e5b97bc285afe5f06ca8a52/reascripts/sb_notate.lua</source>
+        <source file="sb_draw.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/bfd152ad1354b4895e5b97bc285afe5f06ca8a52/reascripts/sb_draw.lua</source>
+        <source file="sb_glyphs.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/bfd152ad1354b4895e5b97bc285afe5f06ca8a52/reascripts/sb_glyphs.lua</source>
+        <source file="sb_glyphs-OFL.txt">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/bfd152ad1354b4895e5b97bc285afe5f06ca8a52/reascripts/sb_glyphs-OFL.txt</source>
+        <source file="sb_look.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/bfd152ad1354b4895e5b97bc285afe5f06ca8a52/reascripts/sb_look.lua</source>
+      </version>
+      <metadata>
+        <description><![CDATA[{\pard Starting Blocks Notation\par
+Starting Blocks read as notation: the smallest useful pieces of music, picked by key, scale and scale degree, read on a staff, then dropped into a REAPER project as MIDI.\par
+Needs ReaImGui: in ReaPack, Browse packages, search for ReaImGui and install it.\par
+}]]></description>
+        <link rel="website">https://github.com/KallumS/Starting-Blocks-Notation</link>
+      </metadata>
+    </reapack>
+
+  </category>
+</index>

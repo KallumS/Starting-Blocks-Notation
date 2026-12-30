@@ -15,7 +15,7 @@
  *                 Needs ReaImGui, from the ReaTeam Extensions repository.
  * Author:         Kallum Shah
  * Links:          https://github.com/KallumS/Starting-Blocks-Notation
- * Version:        1.4
+ * Version:        1.6
  * Provides:
  *   sb_engine.lua
  *   sb_midi.lua
@@ -209,6 +209,7 @@ PAGES.light.accent = shade(SELECTED, -0.45)   -- #8C8500, 3.2:1 on the paper
 ------------------------------------------------------------------------------
 
 local st = E.newState()
+st.seed = 1                -- so Random keeps its order until Shuffle is pressed
 local ui = {
   loop   = false,
   status = "",
@@ -263,6 +264,13 @@ end
 
 local function touched() ui.dirty = true end
 
+-- A bar is as long as the project says it is where the cursor stands, and the
+-- project can change its mind with the window open. Asked every frame.
+local function metreMoved()
+  local num, den = Place.timeSig(Place.cursor())
+  return num ~= ui.tsNum or den ~= ui.tsDen
+end
+
 local function say(text, warn)
   ui.status, ui.warn = text, warn or false
 end
@@ -279,7 +287,7 @@ local VIEW = { "light" }
 
 local SAVED = { "root", "scale", "degree", "cat", "family", "dia", "chord",
                 "inv", "oct", "pattern", "runDir", "rate", "rateMod",
-                "octaves", "repeats", "bars", "gate", "chop",
+                "octaves", "repeats", "bars", "lengthMode", "gate", "chop", "seed",
                 "interval", "melDir", "shape", "baseOct" }
 
 -- The theme and the fades, kept apart from the music's own settings.
@@ -703,6 +711,15 @@ end
 -- Panels
 ------------------------------------------------------------------------------
 
+-- Beside Random, and only there: another order of the same notes. The order
+-- stays as it is through every other change until this is pressed.
+local function shuffleButton(dir)
+  if E.DIRECTIONS[dir] ~= "Random" then return end
+  flowNext("Shuffle")
+  if pick("Shuffle", false) then E.shuffle(st); touched() end
+  tip("Plays the same notes in another order. The order then stays until you shuffle again.")
+end
+
 local panels = {}
 
 panels.Chord = function()
@@ -764,6 +781,7 @@ panels.Arpeggio = function()
   dim("Direction")
   local d = chooser("dir", E.DIRECTIONS, st.pattern, 0, 84)
   if d then st.pattern = d; touched() end
+  shuffleButton(st.pattern)
 
   rateRow()
   lengthRow()
@@ -777,6 +795,7 @@ panels.Run = function()
   dim("Direction")
   local d = chooser("rundir", E.DIRECTIONS, st.runDir, 0, 84)
   if d then st.runDir = d; touched() end
+  shuffleButton(st.runDir)
 
   rateRow()
   lengthRow()
@@ -856,6 +875,11 @@ local function drawActions()
   if block then
     local note = ("%d notes, %.2f beats"):format(#block.notes, block.beats)
     if block.truncated then note = note .. " — too many notes, so the end is cut off. Shorten the block." end
+    if block.outside > 0 then
+      note = note .. (" — %d note%s outside MIDI’s range, so %s left out. Change the octave to fit %s in."):format(
+        block.outside, block.outside == 1 and " is" or "s are",
+        block.outside == 1 and "it is" or "they are", block.outside == 1 and "it" or "them")
+    end
     dimBeside(note)
   end
 
@@ -893,6 +917,8 @@ local function drawActions()
       local r = Place.insert(block)
       if r == Place.OK then say("Inserted at the edit cursor.")
       elseif r == Place.NOTHING then say("There are no notes to insert.", true)
+      elseif r == Place.INSERT_FAILED then
+        say("The block couldn’t be inserted. Try again, or use Export MIDI File.", true)
       else say("No track is selected. Select a track, then insert again.", true) end
     end
   end
@@ -1030,7 +1056,7 @@ local function loop()
   pushSize()
   -- The title names the block on screen; after ### is the window's own id,
   -- so a new name does not make it a new window.
-  if ui.dirty then
+  if ui.dirty or metreMoved() then
     rebuild()
     -- In the plugin, the block on screen is the one it plays, and the
     -- settings are saved with the project, so both go over at once.
