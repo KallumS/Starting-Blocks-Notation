@@ -17,6 +17,9 @@ for suite in tests/test_engine.lua tests/test_midi.lua tests/test_place.lua \
   if ! $RUN "$suite"; then fail=1; fi
 done
 
+printf '%-26s ' "shared.json"
+python3 tools/sync_shared.py --check || fail=1
+
 printf '%-26s ' "docs/BLOCKS.md"
 blocks=$(mktemp)
 trap 'rm -f "$blocks"' EXIT

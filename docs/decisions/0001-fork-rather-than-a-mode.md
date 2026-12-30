@@ -1,7 +1,7 @@
 # 0001 - Fork Starting Blocks rather than add a notation mode to it
 
 - **Date:** 2026-09-22
-- **Status:** Accepted
+- **Status:** Accepted; the copying by hand replaced by [0022](0022-shared-files-are-checked-copies.md)
 
 ## Context
 
