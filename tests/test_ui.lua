@@ -418,8 +418,8 @@ end)
 before("DrawList_AddLine", function(_, _, _, _, _, col)
   if imgui.onPage then imgui.pageOps[#imgui.pageOps + 1] = { kind = "line", col = col } end
 end)
-before("DrawList_AddConcavePolyFilled", function(_, _, col)
-  if imgui.onPage then imgui.pageOps[#imgui.pageOps + 1] = { kind = "poly", col = col } end
+before("DrawList_AddConcavePolyFilled", function(_, pts, col)
+  if imgui.onPage then imgui.pageOps[#imgui.pageOps + 1] = { kind = "poly", col = col, x = pts[1], y = pts[2] } end
 end)
 
 local HIG = dofile(HERE .. "/hig_mock.lua")(ImGui)
@@ -1193,6 +1193,39 @@ do
   ok(frame(), "and draw")
   local oldLow = tones()
   ok(lum(oldLow) < lum(chrome), "and default to the dark page, as they always were")
+end
+
+------------------------------------------------------------------------------
+-- The page is the block on screen, in its key
+------------------------------------------------------------------------------
+
+-- The engraved page is kept between frames, so it has to be let go when the
+-- block changes, and so does the key it is spelled in. Both used to be able to
+-- go stale with every test passing.
+do
+  local function shapes()
+    local n, where = 0, {}
+    for _, o in ipairs(imgui.pageOps) do
+      if o.kind == "poly" then n = n + 1; where[n] = ("%.1f,%.1f"):format(o.x, o.y) end
+    end
+    return n, table.concat(where, " ")
+  end
+  extstate["StartingBlocksNotation:state"] = "root=1;scale=1;degree=0;cat=Chord"
+  deferred = nil
+  dofile(SCRIPT)
+  frame()
+  local plain, before = shapes()
+  ok(plain > 0, "a chord in C major is drawn")
+  ok(clickLabel("Arpeggio"), "another block is chosen")
+  frame()
+  local _, after = shapes()
+  ok(after ~= before, "and the page is the new block's, not the last one's")
+  ok(clickLabel("Chord"), "back to the chord")
+  ok(clickLabel("E"), "and the key changed to E")
+  frame()
+  local sharps = shapes()
+  ok(sharps >= plain + 4,
+     ("E major is written with its four sharps: %d shapes, and %d in C"):format(sharps, plain))
 end
 
 ------------------------------------------------------------------------------

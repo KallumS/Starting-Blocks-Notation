@@ -21,7 +21,8 @@ you read a block, not what you get.
 
 | | |
 | --- | --- |
-| `reascripts/Starting Blocks Notation.lua` | The script you run. The window, and getting blocks into the project. |
+| `reascripts/Starting Blocks Notation.lua` | The script you run. Its name and its page of music. |
+| `reascripts/sb_window.lua` | The window: every control, the settings, and getting blocks into the project. |
 | `reascripts/sb_engine.lua` | The music: keys, scales, chords, generators. No REAPER in it. |
 | `reascripts/sb_notate.lua` | The engraver. A block in, a page out. No drawing in it. |
 | `reascripts/sb_draw.lua` | The ink: clefs, noteheads, stems, beams, rests. |
@@ -59,14 +60,15 @@ If you have no ReaPack, get it from [reapack.com](https://reapack.com), put the
 file it gives you in `UserPlugins` inside the resource path below, restart, and
 then do the above.
 
-**2. Put all nine files in one folder under Scripts.**
+**2. Put all ten files in one folder under Scripts.**
 
 Options -> Show REAPER resource path in explorer/finder, then into `Scripts/`.
-Make a folder and put these nine in it together:
+Make a folder and put these ten in it together:
 
 ```
 Scripts/Starting Blocks Notation/
   Starting Blocks Notation.lua
+  sb_window.lua
   sb_engine.lua
   sb_notate.lua
   sb_draw.lua
@@ -77,8 +79,8 @@ Scripts/Starting Blocks Notation/
   sb_look.lua
 ```
 
-They have to be in the same folder. `Starting Blocks Notation.lua` loads the
-others from wherever it is itself, so splitting them up stops it working.
+They have to be in the same folder. `Starting Blocks Notation.lua` needs the
+others beside it, so splitting them up stops it working.
 
 The resource path is `%APPDATA%\REAPER` on Windows,
 `~/Library/Application Support/REAPER` on macOS and `~/.config/REAPER` on Linux.
@@ -102,7 +104,9 @@ version the script asks for. Update it through ReaPack. (Asking for an older
 version instead no longer works: the page is filled with a call that arrived
 in ReaImGui 0.9.)
 
-**It cannot find `sb_engine.lua` (or `sb_glyphs.lua`).** The nine files are not in the same folder.
+**It cannot find `sb_window.lua`, `sb_engine.lua` or another file.** The ten files are
+not in the same folder. `sb_window.lua` is new in 1.7, so if you update by hand,
+copy all ten again.
 
 **Audition makes no sound.** It plays through REAPER's virtual MIDI keyboard,
 so it needs a track that is record-armed with input monitoring on, holding an

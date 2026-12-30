@@ -39,3 +39,4 @@ version and points here.
 | [0020](0020-the-window-in-eleven-themes.md) | The window in eleven themes, what changes fades, and no bar under a chosen button | Accepted |
 | [0021](0021-random-keeps-its-order.md) | Random keeps its order until Shuffle | Accepted |
 | [0022](0022-shared-files-are-checked-copies.md) | The shared files are copies of Starting Blocks', and the tests check them | Accepted |
+| [0023](0023-one-window-for-both-apps.md) | One window for both apps, each with its own preview | Accepted |

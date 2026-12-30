@@ -40,4 +40,5 @@ It is what the rest of the family does: Kalibre has `engines.json` and
 
 - `tools/test.sh` needs Python 3 now, where it needed it only without a Lua.
 - The window script is still shared by hand, and is most of what is left. So
-  is `plugin/`, on its own branch.
+  is `plugin/`, on its own branch. (The window is a checked copy too since 1.7:
+  0023.)

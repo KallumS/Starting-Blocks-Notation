@@ -10,8 +10,8 @@ fi
 
 fail=0
 for suite in tests/test_engine.lua tests/test_midi.lua tests/test_place.lua \
-             tests/test_notate.lua tests/test_draw.lua tests/test_ui.lua tests/test_look.lua \
-             tests/test_plugin.lua; do
+             tests/test_notate.lua tests/test_draw.lua tests/test_window.lua tests/test_ui.lua \
+             tests/test_look.lua tests/test_install.lua tests/test_plugin.lua; do
   [ -f "$suite" ] || continue
   printf '%-26s ' "$(basename "$suite")"
   if ! $RUN "$suite"; then fail=1; fi
