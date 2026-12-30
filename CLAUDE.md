@@ -671,7 +671,11 @@ iterating on one glyph bearable.
 
 **This app is Starting Blocks with the roll replaced** (0001). The engine, the
 MIDI writer and `sb_place.lua` came across unchanged and should stay that way,
-so a fix upstream is a copy rather than a merge. Everything new is
+so a fix upstream is a copy rather than a merge. **They are edited in Starting
+Blocks and nowhere else** (0022): `shared.json` lists them, with their suites,
+`tools/test.sh` fails if one is changed here, and `python3
+tools/sync_shared.py` brings them in (`--news` asks if there is anything newer,
+`--ref BRANCH` takes them from a branch). Everything new is
 `sb_notate.lua`, `sb_draw.lua`, `sb_glyphs.lua` and its bake tool, their two suites and `tools/preview_page.lua`.
 
 What follows is that app's own history, carried over because it still explains
