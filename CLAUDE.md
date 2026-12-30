@@ -42,7 +42,8 @@ person who finds it inconvenient.
 
 | | |
 | --- | --- |
-| `reascripts/Starting Blocks Notation.lua` | The window and the wiring. ReaImGui lives only here. |
+| `reascripts/Starting Blocks Notation.lua` | The script people run: its name, and the page in the window. |
+| `reascripts/sb_window.lua` | The window and the wiring, shared with Starting Blocks and **edited there** (0023). ReaImGui lives only in these two. |
 | `reascripts/sb_engine.lua` | The music. **No `reaper.` and no `ImGui.` in this file, ever.** |
 | `reascripts/sb_notate.lua` | The engraver: a block in, a page out. Pure, and no drawing in it. |
 | `reascripts/sb_draw.lua` | The ink. Draws through a pen, so **no `ImGui.` in this file either.** |
@@ -66,8 +67,8 @@ it one that writes down every mark; `tools/preview_page.lua` hands it one that
 writes SVG. All three are drawing the same page.
 
 Keep that seam (0003). It is what lets an assertion about a ledger line exist
-at all, and it is why the "ReaImGui lives in one file" rule survived growing a
-whole engraver. If a drawing question needs ImGui, the answer is another pen
+at all, and it is why the "ReaImGui stays out of the engraver" rule survived growing a
+whole one. If a drawing question needs ImGui, the answer is another pen
 call, not an import.
 
 **The pen is four calls and adding a fifth costs three implementations**, so
@@ -357,7 +358,7 @@ colour 7:1. `tests/hig_mock.lua` - the same file in every ReaImGui repo of
 the family - adds the calls to the mock and checks each of these per widget.
 **The final sweep** (1.2, 0017's dated section): the same window changes as Starting Blocks 2.5 - menus and tooltips `#2A2F37` with a `#3A404A` rule; slider tracks and tick boxes through `slider()`/`checkbox()`, which add a `#8A919C` edge, a tooltip and their place in the row; **no bare `SameLine` between controls** (`flowStart`, then `flowNext`/`flowNextW`/`flowText`); words wrapped (`dim()`, `flowText`), tooltips wrapped (`tip()`); Escape lets go of focus or a menu first; a minimum window size; the title names the block. On the page, the sounding note also gets a wedge above it (`MARK_*` in `sb_draw.lua`), so it is not shown by colour alone; the light page's accent is `shade(SELECTED, -0.45)`, 3.2:1 on its paper. `test_ui`'s ruler fails any line wider than the narrowest window at 100% or 200%, in every state of every panel, and the page's ink, staff lines and sounding note are checked 7:1, 3:1 and 3:1 on both papers.
 
-The text size is a window setting like Light Page, kept on `ui` (`ui.textSize`) and saved in the state string beside `VIEW`, clamped by `setTextSize`; the page itself is a picture of music and keeps its own staff size. `tools/preview.lua` knows the new calls.
+The text size is a window setting like Light Page, kept on `ui` (`ui.textSize`) and saved in the state string after the page's `flags`, clamped by `setTextSize`; the page itself is a picture of music and keeps its own staff size. `tools/preview.lua` knows the new calls.
 
 The step numbers are **neutral, not an accent**, and the test holds that in
 place: the step colour is pushed as a text colour nowhere but on the numbers.
@@ -424,7 +425,8 @@ through `shade()` rather than a fourth colour - a saturated yellow is invisible
 on white, and adding a colour would be a change of mind about the three rather
 than a use of them.
 
-The setting lives on `ui` and is saved in `VIEW`, beside `SAVED` but not in it:
+The setting lives on `ui` and is one of the `flags` the page hands the window,
+saved beside `SAVED` but not in it:
 the engine owns `st` and clamps every field in it, and a preference about paper
 is nothing to do with the engine.
 
@@ -543,6 +545,8 @@ tools/test.sh
 | `test_midi.lua` | The MIDI writer, read back by a parser that is not itself. |
 | `test_place.lua` | Inserting, exporting and auditioning, against a mocked REAPER. |
 | `test_ui.lua` | The real script against a mocked ReaImGui. |
+| `test_window.lua` | What an app hands `sb_window.lua`, with a made-up app that uses all of it. |
+| `test_install.lua` | Every file the script loads is in Provides, the README and `index.xml`. |
 | `test_look.lua` | The themes and the fades. |
 | `test_plugin.lua` | The real script as the plugin runs it, against only the calls the plugin provides. |
 
@@ -675,8 +679,10 @@ so a fix upstream is a copy rather than a merge. **They are edited in Starting
 Blocks and nowhere else** (0022): `shared.json` lists them, with their suites,
 `tools/test.sh` fails if one is changed here, and `python3
 tools/sync_shared.py` brings them in (`--news` asks if there is anything newer,
-`--ref BRANCH` takes them from a branch). Everything new is
-`sb_notate.lua`, `sb_draw.lua`, `sb_glyphs.lua` and its bake tool, their two suites and `tools/preview_page.lua`.
+`--ref BRANCH` takes them from a branch). The window is one of them since 1.7
+(0023): what is this app's own in it is the page, in `Starting Blocks
+Notation.lua`. The rules for the window in this file are about `sb_window.lua`, so
+follow them there. Everything new is `sb_notate.lua`, `sb_draw.lua`, `sb_glyphs.lua` and its bake tool, their two suites and `tools/preview_page.lua`.
 
 What follows is that app's own history, carried over because it still explains
 why the engine looks the way it does.
