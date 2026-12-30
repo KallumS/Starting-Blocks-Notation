@@ -286,6 +286,10 @@ tools/test.sh
 | `tests/test_ui.lua` | Runs the real script headlessly against a mocked ReaImGui, clicking every control in every panel. |
 | `tests/test_look.lua` | The themes and the fades: every theme's colours, and how far they are apart. |
 
+It also checks that the files shared with Starting Blocks are still as they are
+there. They are changed there and brought here with
+`python3 tools/sync_shared.py`; `shared.json` says which they are.
+
 The engraver is pure and so is the drawing - `sb_draw.lua` draws through a pen
 of four calls rather than through ImGui - so almost every question about the
 page is a value a test can read rather than something somebody has to look at.

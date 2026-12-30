@@ -38,3 +38,4 @@ version and points here.
 | [0019](0019-a-part-as-played-keeps-its-rests.md) | A part handed over as played keeps its rests (`opts.rests`) | Accepted |
 | [0020](0020-the-window-in-eleven-themes.md) | The window in eleven themes, what changes fades, and no bar under a chosen button | Accepted |
 | [0021](0021-random-keeps-its-order.md) | Random keeps its order until Shuffle | Accepted |
+| [0022](0022-shared-files-are-checked-copies.md) | The shared files are copies of Starting Blocks', and the tests check them | Accepted |
