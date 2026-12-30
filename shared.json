@@ -1,0 +1,19 @@
+{
+  "from": "https://github.com/KallumS/Starting-Blocks",
+  "commit": "58ab5d9c64bf5d1a9433fba124b3c923f5978b2a",
+  "files": {
+    "reascripts/sb_engine.lua": "c3a888a7fff0e850329127729d53f5f0d6b1c4dd8a1283ea1adfca3ae2d799ce",
+    "reascripts/sb_look.lua": "02f230933502902cfa393683f9ec7136ddc8b672ee5208dd2e661fc105e67cad",
+    "reascripts/sb_midi.lua": "44b1671e09592e8a9307186fcb7870288bb47dddb7bcf4b694f3dcda4e056e85",
+    "reascripts/sb_place.lua": "086a42c410aebe17d7b0c03087ac1af3b7e8a6760e7742d55f9fe74e87e100cb",
+    "reascripts/sb_window.lua": "a61f615fbfd2178d8d176ab47607379d28dfae54a74ab4e2e894cf222791bf79",
+    "tests/hig_mock.lua": "a69d357c70e702f02527d83b793268dcb353d5c698e0e86c8cc5ce151f551aad",
+    "tests/test_engine.lua": "97dda4470e0fe73f4b882a46b778c306efc088cae261522a4419feb36edaaf79",
+    "tests/test_install.lua": "9cefdaa530a9d04cea824f1f60a3b0c63c288601f19ac077e12e988a728fd99e",
+    "tests/test_look.lua": "970efefc48eb918e0dc4412c5f516b5990807fd7b1f0b4f34c49e5a65de6fe12",
+    "tests/test_midi.lua": "ffc614c472d402a58ea23a728cec3fa0f11081552ceb5e6abfb3211ed14eb577",
+    "tests/test_place.lua": "4569e8f40d881abe28ea7a11706a1c24414dec0fe67b582af125ae438233502e",
+    "tests/test_window.lua": "1729328cf7ea66c55ced88b01bb94ba144754af5c81ba2a77657e84eab9dbda5",
+    "tools/run_lua.py": "7d6ca527dc345aedb5731b66bd529ce69044de9749931de29ae00263012b5cc2"
+  }
+}
