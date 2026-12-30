@@ -71,6 +71,19 @@
         <source file="sb_glyphs-OFL.txt">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/bfd152ad1354b4895e5b97bc285afe5f06ca8a52/reascripts/sb_glyphs-OFL.txt</source>
         <source file="sb_look.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/bfd152ad1354b4895e5b97bc285afe5f06ca8a52/reascripts/sb_look.lua</source>
       </version>
+      <version name="1.7" author="kallums" time="2026-12-30T19:37:54Z">
+        <changelog><![CDATA[Fixes. A block measured in Bars stays in Bars when you reopen the window. The block changes when the time signature at the cursor does. Audition plays every repeated note at full gate. Random keeps its order until you press Shuffle. The window says when notes fall outside MIDI's range, and when an insert or export did not work. The window is now in a file of its own, sb_window.lua, shared with Starting Blocks; it looks and works the same.]]></changelog>
+        <source main="main" file="Starting Blocks Notation.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3cd089c254540b33444d0fadfa03b2583869f299/reascripts/Starting%20Blocks%20Notation.lua</source>
+        <source file="sb_window.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3cd089c254540b33444d0fadfa03b2583869f299/reascripts/sb_window.lua</source>
+        <source file="sb_engine.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3cd089c254540b33444d0fadfa03b2583869f299/reascripts/sb_engine.lua</source>
+        <source file="sb_midi.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3cd089c254540b33444d0fadfa03b2583869f299/reascripts/sb_midi.lua</source>
+        <source file="sb_place.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3cd089c254540b33444d0fadfa03b2583869f299/reascripts/sb_place.lua</source>
+        <source file="sb_notate.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3cd089c254540b33444d0fadfa03b2583869f299/reascripts/sb_notate.lua</source>
+        <source file="sb_draw.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3cd089c254540b33444d0fadfa03b2583869f299/reascripts/sb_draw.lua</source>
+        <source file="sb_look.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3cd089c254540b33444d0fadfa03b2583869f299/reascripts/sb_look.lua</source>
+        <source file="sb_glyphs.lua">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3cd089c254540b33444d0fadfa03b2583869f299/reascripts/sb_glyphs.lua</source>
+        <source file="sb_glyphs-OFL.txt">https://raw.githubusercontent.com/KallumS/Starting-Blocks-Notation/3cd089c254540b33444d0fadfa03b2583869f299/reascripts/sb_glyphs-OFL.txt</source>
+      </version>
       <metadata>
         <description><![CDATA[{\pard Starting Blocks Notation\par
 Starting Blocks read as notation: the smallest useful pieces of music, picked by key, scale and scale degree, read on a staff, then dropped into a REAPER project as MIDI.\par
